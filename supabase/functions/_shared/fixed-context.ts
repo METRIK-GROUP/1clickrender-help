@@ -199,9 +199,14 @@ status: ativo
 Este é o material de referência para o assistente responder dúvidas e resolver problemas dos alunos. Antes de usar, ler também o [[tom-de-voz-do-assistente|tom de voz do assistente]].
 
 **Versões atuais dos plugins (referência sempre):**
-- SketchUp: v3.13.0
-- Revit: v3.13.0
-- Archicad: v3.13.0 (Windows e Mac)
+- SketchUp: v3.16.9
+- Revit: v3.17.8
+- Archicad: v3.17.13 (Windows e Mac)
+
+Os números são diferentes de propósito: cada programa tem a sua própria sequência de correções. Quem está em versão anterior a essas recebe o aviso de atualização ao abrir o programa: é só aceitar e reiniciar.
+
+> [!info] Atualizado em 20/11/2026
+> Versões publicadas em 19/11/2026: SketchUp 3.16.9, Revit 3.17.8 e Archicad 3.17.13. No SketchUp, o envio do render ficou mais rápido em modelos com muitos materiais e texturas (8.3), o render que passa de 15 minutos é encerrado com explicação (8.4), o panorama 360 ficou mais leve em computador com pouca memória (11.5) e a causa conhecida da perda de textura depois do render foi corrigida (8.5). No Revit e no Archicad, a edição com pincel deixou de esverdear a imagem (6.17); no Revit, o Cor e tom mantém o editor aberto (6.18) e a tela de erro ganhou o botão Log de erro (12.1); no Archicad, pedir 4K com o 1CR AI não interrompe mais o render (7.10). Nos três, a imagem pronta chega na mesma proporção da cena enviada (9.7). Ver [[1cr-historico-de-versoes]].
 
 > [!info] Atualizado em 07/08/2026
 > A 3.13 trouxe o editor novo no SketchUp (seleção por material, ajuste de cor em camadas, histórico, Melhorar em HD e 4K), a Biblioteca com "Todos os projetos" e a recalibração dos prompts com trava de cor, que vale para os três plugins. Ver [[1cr-historico-de-versoes]].
@@ -527,6 +532,24 @@ A fórmula da barra de progresso satura mesmo em 92% por design (o Google não d
 - Se quiser proporção diferente, criar uma nova cena escolhendo a proporção lá no momento de criar.
 - Ou usar o fluxo "A partir de imagem" subindo a imagem na proporção que quer.
 
+### 6.17 "Editei com o pincel e a imagem ficou esverdeada"
+
+**Status:** Corrigido no Revit v3.17.8 e no Archicad v3.17.13. Atualizar resolve. O SketchUp não tinha esse comportamento.
+
+O sintoma era a imagem inteira ganhar um tom um pouco mais verde a cada edição com pincel, e o efeito se acumulava quando a pessoa editava em cima de uma imagem já editada. Não era a IA mudando a cor por conta própria: o plugin usava como referência de cor a imagem ainda com as marcas verdes do pincel.
+
+A atualização corrige as edições novas. Ela não altera as imagens que já foram salvas com o tom esverdeado: para essas, o caminho é refazer a edição a partir do render original, que continua na Biblioteca.
+
+**Mensagem pronta:** "Esse era um defeito nosso na edição com pincel e já foi corrigido. Feche e abra o Revit (ou o Archicad), aceite a atualização do 1 Click Render e refaça a edição a partir do render original, que continua na Biblioteca. Depois me conte se a cor se manteve."
+
+### 6.18 (Revit) "Usei o Cor e tom e o editor fechou sem mostrar o ajuste"
+
+**Status:** Corrigido no Revit v3.17.8. Atualizar resolve.
+
+Até a 3.17.7, o ajuste de Cor e tom era salvo em um arquivo à parte, a tela não mostrava o resultado e o editor fechava. Agora o editor continua aberto e o resultado é salvo como um novo render, que aparece na Biblioteca junto com os outros.
+
+**Mensagem pronta:** "Isso foi corrigido na versão 3.17.8 do Revit. Feche e abra o Revit, aceite a atualização do 1 Click Render e faça o ajuste de Cor e tom de novo: o editor continua aberto e o resultado fica salvo como um novo render."
+
 ---
 
 ## 7. Archicad — questões específicas
@@ -571,6 +594,14 @@ Sem isso ligado, o plugin entra em modo de fallback (funciona, mas com menos int
 
 Isso é por design. O Archicad usa uma única janela que troca o conteúdo (mais estável que múltiplas janelas separadas). Janelas separadas só aparecem para: Configurações, Ativação, Boas-vindas, Setup, Diagnóstico, Painel de Licença.
 
+### 7.10 "Pedi 4K com o 1CR AI e o render não começa"
+
+**Status:** Corrigido no Archicad v3.17.13. Atualizar resolve.
+
+Acontecia só na 3.17.12: quem escolhia 4K com o 1CR AI via o render parar antes de começar. Na 3.17.13 o render segue em 2K, que é o tamanho entregue pelo 1CR AI.
+
+**Mensagem pronta:** "Isso foi corrigido na versão 3.17.13 do Archicad. Feche e abra o Archicad e aceite a atualização do 1 Click Render. Com o 1CR AI o render não é mais interrompido: ele segue em 2K, que é o tamanho entregue por esse motor."
+
 ---
 
 ## 8. SketchUp — questões específicas
@@ -585,6 +616,44 @@ Isso é por design. O Archicad usa uma única janela que troca o conteúdo (mais
 ### 8.2 SketchUp < 2023 — recurso de SafeFrame não aparece
 
 Versões muito antigas do SketchUp não têm uma API que o plugin precisa para mostrar a moldura do aspect ratio. O plugin funciona, mas sem o overlay visual.
+
+### 8.3 "Demora muito entre clicar em renderizar e o render começar" / "O SketchUp fica travado depois que envio o render"
+
+**Status:** Melhorado bastante no SketchUp v3.16.9. Atualizar.
+
+Antes de enviar o render, o plugin prepara um mapa dos materiais da cena. Em modelos com muitos materiais e texturas, essa etapa demorava, e depois do envio o SketchUp ainda ficava alguns segundos sem responder. Na 3.16.9 o plugin passou a trabalhar só com os materiais que aparecem na cena: o tempo entre clicar em renderizar e o pedido entrar na fila caiu bastante, e o SketchUp volta a responder logo depois do envio.
+
+**O que dizer ao aluno:**
+1. Confirmar a versão. Se for anterior à 3.16.9, pedir para fechar e abrir o SketchUp e aceitar a atualização.
+2. Se já está na 3.16.9 e continua lento, pedir o log de erro (12.1) e passar para uma pessoa do time: o log registra quanto tempo cada etapa levou.
+
+**Mensagem pronta:** "Na versão 3.16.9 o envio do render ficou mais rápido, principalmente em modelos com muitos materiais e texturas. Feche e abra o SketchUp, aceite a atualização do 1 Click Render e tente de novo. Se continuar demorando, me envie o log de erro (Configurações, Log de erro, Copiar log) para eu ver em qual etapa está o tempo."
+
+### 8.4 "Apareceu 'Demorou demais'" / "O render passou de 15 minutos e foi interrompido"
+
+**A partir do SketchUp v3.16.9:** quando um render passa de 15 minutos, o plugin encerra a tentativa, mostra a mensagem "O render demorou mais de 15 minutos e foi interrompido", libera a tela para tentar de novo e envia o motivo para o nosso servidor na hora. Antes disso o render podia ficar preso por muito tempo sem explicação e sem nada chegar ao suporte.
+
+**O que dizer ao aluno:**
+1. Confirmar a versão e, se for anterior à 3.16.9, pedir para atualizar.
+2. Tentar de novo em alguns minutos.
+3. Com o **1CR AI**: conferir o saldo em 1CR Credits. Se um crédito foi descontado sem a imagem chegar, passar para uma pessoa do time. Não afirmar que o crédito foi ou não foi cobrado sem conferir.
+4. Com a **Nano Banana API** (chave própria): tentar de novo e, se persistir em 4K, trocar para 1K ou 2K.
+5. Se o aviso voltar depois de atualizado, anotar o horário aproximado e passar para uma pessoa do time. Com a 3.16.9 o motivo chega ao suporte, então o horário basta para localizar o que aconteceu.
+
+**Mensagem pronta:** "Quando um render passa de 15 minutos, o plugin encerra a tentativa e libera a tela para você tentar de novo. Tente mais uma vez daqui a alguns minutos. Se o aviso aparecer de novo, me diga o horário aproximado, que com ele conseguimos ver daqui o que aconteceu."
+
+### 8.5 "Depois de renderizar, as texturas do meu modelo sumiram"
+
+**Status:** A causa conhecida foi corrigida no SketchUp v3.16.9. Atualizar antes de renderizar de novo.
+
+Antes de enviar o render, o plugin troca por instantes a aparência dos materiais para montar o mapa da cena e depois devolve tudo como estava. A causa conhecida da perda era uma textura ser retirada nessa etapa sem que a cópia de segurança dela tivesse sido gravada. Na 3.16.9 o plugin só mexe nos materiais que aparecem na cena e nunca retira uma textura sem antes guardar a cópia de segurança.
+
+**O que dizer ao aluno:**
+1. Pedir para **não renderizar de novo antes de atualizar** para a 3.16.9.
+2. A atualização evita que aconteça de novo, mas **não devolve** as texturas de um arquivo que já foi afetado.
+3. **Passar para uma pessoa do time**, sempre. Não orientar recuperação por conta própria. Levar junto: a versão do plugin, a versão do SketchUp, se o arquivo foi salvo depois do ocorrido e o log de erro (12.1).
+
+**Mensagem pronta:** "Sinto muito pelo transtorno. A causa conhecida desse problema foi corrigida na versão 3.16.9, então antes de qualquer novo render feche e abra o SketchUp e aceite a atualização do 1 Click Render. Sobre o arquivo que ficou sem as texturas, vou passar o seu caso para uma pessoa do time. Para adiantar, me conte como o arquivo está hoje e se você chegou a salvar depois do que aconteceu."
 
 ---
 
@@ -611,6 +680,16 @@ Por design. Cada cena precisa ter a proporção própria dela (que veio do momen
 ### 9.5 "Preview da cena está demorando ou em branco"
 
 A geração de preview acontece em segundo plano. Aguardar 5 a 10 segundos. Cada cena gera seu preview a primeira vez que aparece.
+
+### 9.7 "A imagem pronta veio em uma proporção diferente da cena que enviei"
+
+**Status:** Corrigido no SketchUp v3.16.9, no Revit v3.17.8 e no Archicad v3.17.13. Atualizar resolve.
+
+A imagem pronta agora chega na mesma proporção da cena (ou da vista) enviada. Vale para o render de cena e de planta. O panorama 360 tem formato próprio e não muda.
+
+Não confundir com dois casos que têm outra causa: a proporção travada quando o render vem de uma cena salva (6.12) e, no Revit em vista de perspectiva, a imagem cortada porque a moldura de recorte da vista está em outra proporção (11.4).
+
+**Mensagem pronta:** "Isso foi corrigido na versão nova. Feche e abra o programa, aceite a atualização do 1 Click Render e gere a imagem de novo: ela chega na mesma proporção da cena que você enviou."
 
 ---
 
@@ -678,6 +757,20 @@ Enquadramento NÃO importa pro 360, porque o plugin captura 360° ao redor da c�
 
 **Status:** Corrigido em SketchUp v3.3.67. Atualizar resolve, e o erro agora mostra qual etapa exatamente falhou.
 
+### 11.5 (SketchUp) "O panorama 360 fica parado em 92% e não termina"
+
+**Status:** Melhorado no SketchUp v3.16.9. Ainda sem confirmação de aluno em computador com pouca memória, então pedir o retorno de quem testar.
+
+O caso relatado foi em computador com cerca de 8 GB de memória: a barra chegava a 92% e o panorama não saía. Na 3.16.9 o preparo do panorama é feito em etapas menores e fica mais leve nesse tipo de computador. Se alguma etapa não avança, o plugin avisa e libera a tela, em vez de ficar parado, e na tentativa seguinte passa a usar um panorama mais leve.
+
+**O que dizer ao aluno:**
+1. Confirmar a versão e, se for anterior à 3.16.9, pedir para atualizar.
+2. Gerar o panorama de novo. Se aparecer o aviso de que a montagem demorou ou a captura travou, clicar em gerar mais uma vez: o plugin já vai usar o modo mais leve.
+3. Se o aviso disser que o panorama não está exportando neste computador, salvar o modelo, reiniciar o SketchUp e tentar com menos programas abertos.
+4. Se continuar, pedir o log de erro (12.1), a quantidade de memória do computador e passar para uma pessoa do time.
+
+**Mensagem pronta:** "Na versão 3.16.9 o panorama 360 ficou mais leve, principalmente em computadores com pouca memória. Feche e abra o SketchUp, aceite a atualização do 1 Click Render e gere o panorama de novo. Se aparecer um aviso no meio do caminho, clique em gerar mais uma vez, que o plugin passa a usar um modo mais leve. Depois me conte como foi: se a imagem saiu, se apareceu algum aviso ou se o SketchUp fechou."
+
 ---
 
 ## 12. Diagnóstico, log de erro e reset
@@ -687,6 +780,8 @@ Enquadramento NÃO importa pro 360, porque o plugin captura 360° ao redor da c�
 1. Abrir o plugin → **Configurações**.
 2. Botão **"Log de erro"** → **"Copiar log"**.
 3. Colar na conversa.
+
+No **Revit**, a partir da v3.17.8, a própria tela de erro também tem o botão **"Log de erro"**: quando aparecer um erro, o aluno pode usar esse botão ali mesmo e enviar o diagnóstico.
 
 O log já vem **anonimizado** (LGPD): nome de usuário, nome de projeto e chaves de API são mascarados antes de copiar.
 
@@ -729,6 +824,7 @@ Existe um script de reset no Desktop chamado \`Reset-1ClickRender-[SketchUp/Revi
 | "Falha ao criar ambiente virtual Python" (Mac) | Conferir se tem Python 3.10+ instalado (\`python3 --version\` no Terminal) |
 | "Falha ao renderizar. Verifique sua API Key Gemini e sua conexão" | É a mensagem geral de "algo deu errado no render". Pedir o log pra investigar |
 | "Tempo esgotado (5 min). A API pode estar lenta" | API do Google demorou demais. Tentar de novo, se persistir avisar do erro 503 (§1.1) |
+| "O render demorou mais de 15 minutos e foi interrompido" (título "Demorou demais", a partir da v3.16.9) | O plugin encerrou a tentativa e liberou a tela. Tentar de novo em alguns minutos; ver §8.4 |
 | "Falha ao aplicar a edição" | Mesma família. Pedir log |
 | "Pasta de saída inexistente" | Pasta foi apagada/movida. Reconfigurar em Configurações |
 | "Já existe uma cena com esse nome" | Renomear a nova ou a antiga |
@@ -788,7 +884,8 @@ Revisado em 09/10/2026 (a versão de 09/09 dizia que o painel só existia no Ske
 O painel **Cor e tom**, que ajusta matiz, saturação, brilho, contraste e temperatura direto no editor sem gastar render,
 **existe nos três programas**: SketchUp, Archicad e Revit. Ele ajusta a imagem inteira ou só a área pintada com o pincel.
 No Revit ele falhava sempre até a 3.17.5, e no Archicad o ajuste na área pintada falhava até a 3.17.10; os dois foram
-corrigidos em 07/10/2026 (Revit 3.17.6, Archicad 3.17.11).
+corrigidos em 07/10/2026 (Revit 3.17.6, Archicad 3.17.11). No Revit, até a 3.17.7 o editor ainda fechava depois do
+ajuste sem mostrar o resultado; isso foi corrigido na 3.17.8, de 19/11/2026 (ver 6.18).
 
 **Se o aluno não encontra o painel ou ele não funciona:** quase sempre é versão antiga. Pedir para fechar e abrir o
 programa e aceitar a atualização do 1 Click Render.
@@ -821,6 +918,14 @@ Se mesmo atualizado o painel não funcionar, pedir a versão do plugin e um prin
 | "Pra subir imagem precisa de duplo clique" | Bug antigo | Atualizar plugin |
 | "Janela cortada em laptop pequeno" | Bug antigo | Atualizar plugin |
 | "Render duplicado na Área de Trabalho" | Bug antigo | Atualizar plugin |
+| "Demora muito para o render começar" / "SketchUp trava depois de enviar" | Preparo dos materiais antes do envio, melhorado no SketchUp 3.16.9 | Atualizar plugin (ver 8.3) |
+| "Apareceu 'Demorou demais'" / "passou de 15 minutos" | Render encerrado por tempo (SketchUp 3.16.9 em diante) | Tentar de novo; se repetir, anotar o horário e passar para o time (ver 8.4) |
+| "As texturas do meu modelo sumiram depois do render" | Causa conhecida corrigida no SketchUp 3.16.9 | Atualizar antes de renderizar de novo e passar para o time (ver 8.5) |
+| "Editei com o pincel e a imagem ficou esverdeada" | Corrigido no Revit 3.17.8 e no Archicad 3.17.13 | Atualizar plugin e refazer a edição a partir do original (ver 6.17) |
+| "No Revit, o Cor e tom fecha o editor / não mostra o ajuste" | Corrigido no Revit 3.17.8 | Atualizar plugin (ver 6.18) |
+| "No Archicad, 4K com o 1CR AI não começa" | Corrigido no Archicad 3.17.13 | Atualizar plugin (ver 7.10) |
+| "A imagem veio em proporção diferente da cena" | Corrigido em SketchUp 3.16.9, Revit 3.17.8 e Archicad 3.17.13 | Atualizar plugin (ver 9.7) |
+| "O panorama 360 para em 92%" | Preparo do panorama, melhorado no SketchUp 3.16.9 | Atualizar plugin e gerar de novo (ver 11.5) |
 
 ---
 
