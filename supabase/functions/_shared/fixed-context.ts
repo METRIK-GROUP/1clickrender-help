@@ -199,11 +199,14 @@ status: ativo
 Este é o material de referência para o assistente responder dúvidas e resolver problemas dos alunos. Antes de usar, ler também o [[tom-de-voz-do-assistente|tom de voz do assistente]].
 
 **Versões atuais dos plugins (referência sempre):**
-- SketchUp: v3.16.9
-- Revit: v3.17.8
-- Archicad: v3.17.13 (Windows e Mac)
+- SketchUp: v3.16.10
+- Revit: v3.17.9
+- Archicad: v3.17.14 (Windows e Mac)
 
 Os números são diferentes de propósito: cada programa tem a sua própria sequência de correções. Quem está em versão anterior a essas recebe o aviso de atualização ao abrir o programa: é só aceitar e reiniciar.
+
+> [!info] Atualizado em 10/12/2026
+> Versões publicadas em 10/12/2026: SketchUp 3.16.10, Revit 3.17.9 e Archicad 3.17.14. Nos três, quem usa a própria chave da Nano Banana API escolhe o modelo, Pro ou 3, e o preço de cada um aparece no plugin (1.9). No SketchUp, o render ficou mais rápido e mais leve porque o mapa de materiais deixou de ser gerado em todo render: para usar a seleção por material no editor, o aluno clica em "Gerar mapa de materiais" (8.3 e 8.6). Ver [[1cr-historico-de-versoes]].
 
 > [!info] Atualizado em 20/11/2026
 > Versões publicadas em 19/11/2026: SketchUp 3.16.9, Revit 3.17.8 e Archicad 3.17.13. No SketchUp, o envio do render ficou mais rápido em modelos com muitos materiais e texturas (8.3), o render que passa de 15 minutos é encerrado com explicação (8.4), o panorama 360 ficou mais leve em computador com pouca memória (11.5) e a causa conhecida da perda de textura depois do render foi corrigida (8.5). No Revit e no Archicad, a edição com pincel deixou de esverdear a imagem (6.17); no Revit, o Cor e tom mantém o editor aberto (6.18) e a tela de erro ganhou o botão Log de erro (12.1); no Archicad, pedir 4K com o 1CR AI não interrompe mais o render (7.10). Nos três, a imagem pronta chega na mesma proporção da cena enviada (9.7). Ver [[1cr-historico-de-versoes]].
@@ -272,6 +275,8 @@ Os números são diferentes de propósito: cada programa tem a sua própria sequ
 | 4K | em torno de US$ 0,24 |
 | Panorama 360 em 4K | de US$ 10 a US$ 20 (1 render só) |
 
+Os valores acima são do Nano Banana Pro. Com o Nano Banana 3 (escolha disponível desde 10/12/2026, ver 1.9), a imagem em 2K sai em torno de US$ 0,06 e em 4K em torno de US$ 0,13.
+
 A versão 1K foi removida porque o Google cobrava o mesmo que 2K. Não fazia sentido.
 
 ### 1.6 "A IA não me devolveu uma imagem, só texto"
@@ -290,6 +295,27 @@ A versão 1K foi removida porque o Google cobrava o mesmo que 2K. Não fazia sen
 **O que dizer ao aluno:**
 - Se a alucinação é grande, roda de novo (cada render custa centavos, vale tentar).
 - Se persistir, melhora o contexto da cena: viewport mais detalhado, observações específicas no campo de texto, ou usa imagem de referência.
+
+### 1.9 "Qual Nano Banana escolher, o Pro ou o 3?" / "Onde escolho o Nano Banana 3?"
+
+**Contexto (a partir de SketchUp 3.16.10, Revit 3.17.9 e Archicad 3.17.14):** quem usa a própria chave da Nano Banana API escolhe entre dois modelos do provedor.
+
+| Modelo | O que é | Custo aproximado por imagem |
+|---|---|---|
+| **Pro** (padrão) | o modelo que o plugin sempre usou na chave própria | Full HD cerca de R$ 0,77, 4K cerca de R$ 1,30 a R$ 1,40 |
+| **3** | o modelo novo do provedor, lançado em dezembro de 2026 | Full HD cerca de R$ 0,35, 4K cerca de R$ 0,65 a R$ 0,70 |
+
+**Onde fica:** com o motor **Nano Banana API** selecionado, aparece a linha "Modelo da Nano Banana" com os botões **Pro** e **3** na tela de gerar imagem, no Detalhe e no editor (no SketchUp, também na planta baixa). O plugin lembra a última escolha, e ela vale para todas essas telas. Com o 1CR AI selecionado a linha não aparece, porque a escolha só existe na chave própria.
+
+**Como saber qual foi usado:** na Biblioteca, o render feito com o 3 aparece como "Nano Banana 3".
+
+**O que dizer ao aluno:**
+- A escolha é livre: o 3 custa menos por imagem, e vale testar os dois no próprio projeto para ver qual resultado agrada mais.
+- Os erros do provedor (503 de sobrecarga, 429 de limite ou cobrança, 1.1 e 1.2) valem para os dois modelos, porque os dois rodam na chave do aluno.
+- Quem não tem chave própria não precisa fazer nada: o 1CR AI continua igual e segue sendo o motor recomendado.
+- Se o aluno não encontra os botões, confirmar a versão e o motor selecionado.
+
+**Mensagem pronta:** "Na versão nova do plugin, quem usa a própria chave da Nano Banana API escolhe o modelo: com o motor Nano Banana API selecionado, aparece 'Modelo da Nano Banana' com os botões Pro e 3. O 3 custa menos por imagem (cerca de R$ 0,35 em Full HD, contra R$ 0,77 do Pro), então vale testar os dois no seu projeto e ficar com o que preferir. O plugin lembra a sua escolha."
 
 ---
 
@@ -619,15 +645,15 @@ Versões muito antigas do SketchUp não têm uma API que o plugin precisa para m
 
 ### 8.3 "Demora muito entre clicar em renderizar e o render começar" / "O SketchUp fica travado depois que envio o render"
 
-**Status:** Melhorado bastante no SketchUp v3.16.9. Atualizar.
+**Status:** Resolvido no SketchUp v3.16.10. Atualizar.
 
-Antes de enviar o render, o plugin prepara um mapa dos materiais da cena. Em modelos com muitos materiais e texturas, essa etapa demorava, e depois do envio o SketchUp ainda ficava alguns segundos sem responder. Na 3.16.9 o plugin passou a trabalhar só com os materiais que aparecem na cena: o tempo entre clicar em renderizar e o pedido entrar na fila caiu bastante, e o SketchUp volta a responder logo depois do envio.
+Até a 3.16.9, antes de enviar cada render o plugin preparava um mapa dos materiais da cena. Em modelos com muitos materiais e texturas, essa etapa demorava, e depois do envio o SketchUp ainda ficava alguns segundos sem responder. A 3.16.9 já tinha encurtado essa etapa; na 3.16.10 ela saiu do render: o mapa só é gerado quando o aluno pede, no editor (ver 8.6). O tempo entre clicar em renderizar e o pedido entrar na fila caiu para poucos segundos e o plugin ficou bem mais leve.
 
 **O que dizer ao aluno:**
-1. Confirmar a versão. Se for anterior à 3.16.9, pedir para fechar e abrir o SketchUp e aceitar a atualização.
-2. Se já está na 3.16.9 e continua lento, pedir o log de erro (12.1) e passar para uma pessoa do time: o log registra quanto tempo cada etapa levou.
+1. Confirmar a versão. Se for anterior à 3.16.10, pedir para fechar e abrir o SketchUp e aceitar a atualização.
+2. Se já está na 3.16.10 e continua lento, pedir o log de erro (12.1) e passar para uma pessoa do time: o log registra quanto tempo cada etapa levou.
 
-**Mensagem pronta:** "Na versão 3.16.9 o envio do render ficou mais rápido, principalmente em modelos com muitos materiais e texturas. Feche e abra o SketchUp, aceite a atualização do 1 Click Render e tente de novo. Se continuar demorando, me envie o log de erro (Configurações, Log de erro, Copiar log) para eu ver em qual etapa está o tempo."
+**Mensagem pronta:** "Na versão 3.16.10 o envio do render ficou bem mais rápido, principalmente em modelos com muitos materiais e texturas. Feche e abra o SketchUp, aceite a atualização do 1 Click Render e tente de novo. Se continuar demorando, me envie o log de erro (Configurações, Log de erro, Copiar log) para eu ver em qual etapa está o tempo."
 
 ### 8.4 "Apareceu 'Demorou demais'" / "O render passou de 15 minutos e foi interrompido"
 
@@ -646,7 +672,7 @@ Antes de enviar o render, o plugin prepara um mapa dos materiais da cena. Em mod
 
 **Status:** A causa conhecida foi corrigida no SketchUp v3.16.9. Atualizar antes de renderizar de novo.
 
-Antes de enviar o render, o plugin troca por instantes a aparência dos materiais para montar o mapa da cena e depois devolve tudo como estava. A causa conhecida da perda era uma textura ser retirada nessa etapa sem que a cópia de segurança dela tivesse sido gravada. Na 3.16.9 o plugin só mexe nos materiais que aparecem na cena e nunca retira uma textura sem antes guardar a cópia de segurança.
+Antes de enviar o render, o plugin troca por instantes a aparência dos materiais para montar o mapa da cena e depois devolve tudo como estava. A causa conhecida da perda era uma textura ser retirada nessa etapa sem que a cópia de segurança dela tivesse sido gravada. Na 3.16.9 o plugin só mexe nos materiais que aparecem na cena e nunca retira uma textura sem antes guardar a cópia de segurança. Desde a 3.16.10 essa etapa nem roda mais durante o render: só acontece quando o aluno clica em "Gerar mapa de materiais" no editor (8.6), com a mesma proteção.
 
 **O que dizer ao aluno:**
 1. Pedir para **não renderizar de novo antes de atualizar** para a 3.16.9.
@@ -654,6 +680,20 @@ Antes de enviar o render, o plugin troca por instantes a aparência dos materiai
 3. **Passar para uma pessoa do time**, sempre. Não orientar recuperação por conta própria. Levar junto: a versão do plugin, a versão do SketchUp, se o arquivo foi salvo depois do ocorrido e o log de erro (12.1).
 
 **Mensagem pronta:** "Sinto muito pelo transtorno. A causa conhecida desse problema foi corrigida na versão 3.16.9, então antes de qualquer novo render feche e abra o SketchUp e aceite a atualização do 1 Click Render. Sobre o arquivo que ficou sem as texturas, vou passar o seu caso para uma pessoa do time. Para adiantar, me conte como o arquivo está hoje e se você chegou a salvar depois do que aconteceu."
+
+### 8.6 "A seleção por material sumiu do editor" / "O 1 Click Select não aparece"
+
+**Status:** Mudança de funcionamento no SketchUp v3.16.10, não é defeito.
+
+A seleção por material do editor (1 Click Select) e a exportação do Material ID usam um mapa dos materiais da cena. Até a 3.16.9 esse mapa era gerado em todo render, e isso deixava o envio lento. Desde a 3.16.10 ele é gerado só quando o aluno pede: no editor, o botão **"Gerar mapa de materiais"**, ao lado das ferramentas de seleção, cria o mapa daquela cena em alguns segundos, usando o modelo como está no momento.
+
+**O que dizer ao aluno:**
+1. Abrir o render no editor e clicar em "Gerar mapa de materiais". Depois disso, o 1 Click Select funciona normalmente naquele render.
+2. O botão só aparece quando o projeto do render está aberto no SketchUp e a cena do render existe no modelo. Se o editor mostrar "Para usar, abra no SketchUp o projeto deste render", pedir para abrir o arquivo do projeto e tentar de novo.
+3. Render feito a partir de imagem importada não tem mapa de materiais, porque não veio de uma cena do SketchUp.
+4. Essa mudança vale só para o SketchUp.
+
+**Mensagem pronta:** "Na versão nova, o mapa de materiais deixou de ser gerado em todo render, e por isso o render ficou bem mais rápido. Para usar a seleção por material, abra o render no editor e clique em 'Gerar mapa de materiais', ao lado das ferramentas de seleção: em alguns segundos o mapa fica pronto. O projeto do render precisa estar aberto no SketchUp."
 
 ---
 
@@ -918,7 +958,9 @@ Se mesmo atualizado o painel não funcionar, pedir a versão do plugin e um prin
 | "Pra subir imagem precisa de duplo clique" | Bug antigo | Atualizar plugin |
 | "Janela cortada em laptop pequeno" | Bug antigo | Atualizar plugin |
 | "Render duplicado na Área de Trabalho" | Bug antigo | Atualizar plugin |
-| "Demora muito para o render começar" / "SketchUp trava depois de enviar" | Preparo dos materiais antes do envio, melhorado no SketchUp 3.16.9 | Atualizar plugin (ver 8.3) |
+| "Demora muito para o render começar" / "SketchUp trava depois de enviar" | Preparo dos materiais antes do envio, removido do render no SketchUp 3.16.10 | Atualizar plugin (ver 8.3) |
+| "A seleção por material sumiu" / "1 Click Select não aparece" | Mapa de materiais passou a ser gerado sob demanda no SketchUp 3.16.10 | Clicar em "Gerar mapa de materiais" no editor (ver 8.6) |
+| "Quero usar o Nano Banana 3" / "Qual Nano Banana escolher?" | Escolha nova na chave própria (SketchUp 3.16.10, Revit 3.17.9, Archicad 3.17.14) | Atualizar; com o motor Nano Banana API, escolher Pro ou 3 (ver 1.9) |
 | "Apareceu 'Demorou demais'" / "passou de 15 minutos" | Render encerrado por tempo (SketchUp 3.16.9 em diante) | Tentar de novo; se repetir, anotar o horário e passar para o time (ver 8.4) |
 | "As texturas do meu modelo sumiram depois do render" | Causa conhecida corrigida no SketchUp 3.16.9 | Atualizar antes de renderizar de novo e passar para o time (ver 8.5) |
 | "Editei com o pincel e a imagem ficou esverdeada" | Corrigido no Revit 3.17.8 e no Archicad 3.17.13 | Atualizar plugin e refazer a edição a partir do original (ver 6.17) |
