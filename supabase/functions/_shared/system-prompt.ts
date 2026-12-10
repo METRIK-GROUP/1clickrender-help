@@ -1,11 +1,13 @@
 import { TOM_DE_VOZ, FAQ_E_ERROS } from "./fixed-context.ts";
 import type { Lang } from "./i18n.ts";
 
-// Plugin versions hardcoded — update on each release.
+// Plugin versions hardcoded — update on each release, together with the
+// "Versões atuais" block of the FAQ (fixed-context.ts). When they disagree the
+// model trusts this one: on 10/12/2026 it answered "Revit 3.7.0" from here.
 export const PLUGIN_VERSIONS = {
-  sketchup: "v3.3.72",
-  revit: "v3.7.0",
-  archicad: "v3.3.16",
+  sketchup: "v3.16.10",
+  revit: "v3.17.9",
+  archicad: "v3.17.14 (Windows e Mac)",
 };
 
 const IDENTIDADE = `# IDENTIDADE
